@@ -360,6 +360,11 @@ namespace kiln {
 
 namespace kiln {
 
-    void navigateToURL(const std::string& url) { SDL_OpenURL(url.c_str()); }
+    void navigateToURL(const std::string& url) {
+        if (Application::instance().scripted())
+            std::fprintf(stderr, "script: open %s\n", url.c_str());
+        else
+            SDL_OpenURL(url.c_str());
+    }
 
 } // namespace kiln

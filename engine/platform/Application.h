@@ -49,6 +49,9 @@ namespace kiln {
         /// The running application (one per process).
         static Application& instance() { return *instance_; }
 
+        /// True while a test script drives the game.
+        [[nodiscard]] bool scripted() const { return !script_.empty(); }
+
         [[nodiscard]] Library& library() { return *library_; }
         [[nodiscard]] AudioSystem& audio() { return *audio_; }
         [[nodiscard]] Stage& stage() { return *stage_; }
@@ -120,7 +123,8 @@ namespace kiln {
 
 namespace kiln {
 
-    /// flash.net.navigateToURL: opens a web page in the user's browser.
+    /// flash.net.navigateToURL, opens a web page in the user's browser. A test
+    /// script only prints the address.
     void navigateToURL(const std::string& url);
 
 } // namespace kiln
