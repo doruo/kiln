@@ -1,0 +1,13 @@
+// Mouse.h - flash.ui.Mouse.cursor: forces the shape of the mouse cursor.
+//
+// Auto lets the display list decide (a hand over buttons, an arrow
+// elsewhere). The other values force a shape until set back to Auto.
+#pragma once
+
+namespace kiln::Mouse {
+
+    enum class Cursor { Auto, Arrow, Button, Hand };
+
+    inline Cursor cursor = Cursor::Auto;
+
+} // namespace kiln::Mouse

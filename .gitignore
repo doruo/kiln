@@ -1,0 +1,12 @@
+# Build output
+/build*/
+compile_commands.json
+.cache/
+
+# Flash game file
+*.swf
+
+# Third-party headers downloaded by tools/fetch_third_parties.sh
+/third_party/nlohmann/
+/third_party/miniaudio/
+/third_party/stb/
