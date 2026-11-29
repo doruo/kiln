@@ -198,6 +198,29 @@ namespace kiln {
 
     namespace {
 
+        void replaceAll(std::string& text, std::string_view from, std::string_view to) {
+            for (std::size_t at = 0; (at = text.find(from, at)) != std::string::npos; at += to.size())
+                text.replace(at, from.size(), to);
+        }
+
+        /// The translation of a run of HTML text. The key is the text as read,
+        /// quotes written as such, and the translation is written back as HTML.
+        std::string translateRun(const std::string& run) {
+            std::string key = run;
+            replaceAll(key, "&apos;", "'");
+            replaceAll(key, "&quot;", "\"");
+            replaceAll(key, "&amp;", "&");
+
+            std::string translated = Library::translate(key);
+            if (translated == key)
+                return run;
+
+            replaceAll(translated, "&", "&amp;");
+            replaceAll(translated, "<", "&lt;");
+
+            return translated;
+        }
+
         /// The translation of every run of text between the tags of `html`,
         /// keeping the spaces around it.
         std::string translateRuns(const std::string& html) {
@@ -214,7 +237,7 @@ namespace kiln {
                     out += run;
                 } else {
                     const std::size_t last = run.find_last_not_of(" \t\r\n");
-                    out += run.substr(0, first) + Library::translate(run.substr(first, last - first + 1)) + run.substr(last + 1);
+                    out += run.substr(0, first) + translateRun(run.substr(first, last - first + 1)) + run.substr(last + 1);
                 }
 
                 if (tag == std::string::npos)
